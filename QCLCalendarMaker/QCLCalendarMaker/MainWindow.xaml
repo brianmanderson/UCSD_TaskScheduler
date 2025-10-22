@@ -1,0 +1,84 @@
+﻿<Window x:Class="QCLCalendarMaker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QCLCalendarMaker"
+        mc:Ignorable="d"
+        Title="MainWindow"
+        Height="538"
+        Width="800">
+
+    <Grid>
+        <!-- Calendar -->
+        <Calendar x:Name="MainCalendar"
+                  Margin="10,80,528,214"
+                  SelectedDate="{Binding SelectedDay, Mode=TwoWay}"
+                  IsTodayHighlighted="True">
+            <Calendar.Resources>
+                <Style TargetType="CalendarDayButton">
+                    <Setter Property="FontSize" Value="80"/>
+                    <Setter Property="MinWidth" Value="80"/>
+                    <Setter Property="MinHeight" Value="80"/>
+                </Style>
+            </Calendar.Resources>
+        </Calendar>
+
+        <!-- Top-right selection area -->
+        <StackPanel Margin="425,75,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Height="92">
+            <ComboBox x:Name="PlanningTypeCombo"
+                      Margin="0,10,0,0"
+                      Width="200"
+                      SelectionChanged="PlanningTypeCombo_SelectionChanged">
+            </ComboBox>
+
+            <ComboBox x:Name="SpecificPlanCombo"
+                      Margin="0,20,0,0"
+                      Width="200"
+                      SelectionChanged="SpecificPlanCombo_SelectionChanged"
+                      IsEnabled="False" />
+        </StackPanel>
+
+        <!-- Label instructions -->
+        <Label Content="Select Modality" 
+               HorizontalAlignment="Left" 
+               Margin="301,83,0,0" 
+               VerticalAlignment="Top"/>
+        <Label Content="Select Site" 
+               HorizontalAlignment="Left" 
+               Margin="315,126,0,0" 
+               VerticalAlignment="Top"/>
+        <Button x:Name="ModalitySiteButton"
+                Content="Edit Modality/Sites"
+                HorizontalAlignment="Left"
+                Margin="21,260,0,0"
+                VerticalAlignment="Top"
+                Height="48"
+                Width="251"
+                Click="EditModalityButton_Click"/>
+        <!-- StackPanel holding offset entry, warning, and QCL result labels -->
+        <ScrollViewer VerticalScrollBarVisibility="Visible"
+              Margin="300,194,10,41">
+            <StackPanel x:Name="QCLStackPanel"
+                Orientation="Vertical"
+                Margin="10,0,0,0" Width="Auto">
+            </StackPanel>
+        </ScrollViewer>
+        <CheckBox x:Name="EditAllTasksCheckBox"
+                  Content="Allow edit all tasks?" Margin="455,166,205,0"
+                  IsEnabled="False"
+                  Visibility="Collapsed"
+                  VerticalAlignment="Top" Unchecked="EditAllTasksCheckBox_Checked" Checked="EditAllTasksCheckBox_Checked"/>
+        <Button x:Name="HolidayButton_Copy"
+            Content="Edit Holidays"
+            HorizontalAlignment="Left"
+            Margin="21,325,0,0"
+            VerticalAlignment="Top"
+            Height="48"
+            Width="251"
+            Click="EditHolidayButton_Click"/>
+    </Grid>
+</Window>

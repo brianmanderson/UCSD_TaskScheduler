@@ -1,0 +1,163 @@
+﻿<Window x:Class="QCLCalendarMaker.ModalitySiteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QCLCalendarMaker"
+        mc:Ignorable="d"
+        Title="ModalitySiteWindow" Height="450" Width="1200">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <!-- Fills remaining space -->
+        </Grid.RowDefinitions>
+        <Button Content="Open Task Set Window"
+                Grid.Row="0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="950,10,0,0"
+                Click="OpenTaskSetWindow_Click" Height="25" Width="150"/>
+        <StackPanel x:Name="WholeLineStackPanel"
+                    Orientation="Horizontal"
+                    Grid.Row="1"
+                    Margin="0,5,0,0">
+            <StackPanel x:Name="ModalityStackPanel"
+                        Orientation="Vertical"
+                        Grid.Row="1"
+                        Margin="5,0,0,0">
+                <TextBox x:Name="NewModalityNameTextBox"
+                         Width="120"
+                         Margin="10,50,10,0"
+                         VerticalAlignment="Center"
+                         TextChanged="NewModalityNameTextBox_TextChanged"/>
+                <Button x:Name="AddModalityButton"
+                        Content="Add Modality"
+                        HorizontalAlignment="Left"
+                        Margin="10,10,0,0"
+                        VerticalAlignment="Top"
+                        Height="75" Width="120"
+                        IsEnabled="False"
+                        Click="AddModalityButton_Click"/>
+                <Button x:Name="DeleteModalityButton"
+                        Content="Delete Modality"
+                        HorizontalAlignment="Left"
+                        Margin="10,50,0,0"
+                        VerticalAlignment="Top"
+                        IsEnabled="False"
+                        Height="75" Width="120"
+                        Click="DeleteModalityButton_Click"/>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Visible"
+                          Grid.Row="1"
+                          Margin="5,50,0,0">
+                <StackPanel x:Name="ModalityListedStackPanel"
+                            Orientation="Vertical"
+                            Margin="10,0,0,0" Width="100">
+                </StackPanel>
+            </ScrollViewer>
+            <StackPanel x:Name="TreatmentStackPanel"
+                        Orientation="Vertical"
+                        Grid.Row="1"
+                        Margin="5,0,0,0">
+                <TextBox x:Name="NewTreatmentNameTextBox"
+                         Width="120"
+                         Margin="10,50,10,0"
+                         VerticalAlignment="Center"
+                         TextChanged="NewTreatmentNameTextBox_TextChanged"/>
+                <Button x:Name="AddTreatmentButton"
+                        Content="Add Treatment"
+                        HorizontalAlignment="Left"
+                        Margin="10,10,0,0"
+                        VerticalAlignment="Top"
+                        Height="75" Width="120"
+                        IsEnabled="False"
+                        Click="AddTreatmentButton_Click"/>
+                <Button x:Name="DeleteTreatmentButton"
+                        Content="Delete Treatment"
+                        HorizontalAlignment="Left"
+                        Margin="10,50,0,0"
+                        VerticalAlignment="Top"
+                        IsEnabled="False"
+                        Height="75" Width="120"
+                        Click="DeleteTreatmentButton_Click"/>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Visible"
+                          Grid.Row="1"
+                          Margin="20,50,0,0">
+                <StackPanel x:Name="TreatmentListedStackPanel"
+                            Orientation="Vertical"
+                            Margin="10,0,0,0" Width="150">
+                </StackPanel>
+            </ScrollViewer>
+            <StackPanel x:Name="AddTaskSetStackPanel"
+                        Orientation="Vertical"
+                        Grid.Row="1"
+                        Margin="10,0,0,0" Width="575">
+                <StackPanel x:Name="ButtonStackPanel"
+                        Orientation="Horizontal"
+                        Grid.Row="1"
+                        Margin="10,10,0,0" Width="400">
+                    <ComboBox x:Name="TaskSetComboBox"
+                              DisplayMemberPath="TaskSetName"
+                              Margin="0, 0, 0, 0"
+                              Height="25"
+                              SelectionChanged="TaskSetComboBox_SelectionChanged"
+                              Width="225"/>
+                    <Button x:Name="AddTaskSetButton"
+                            Content="Add Task Set"
+                            HorizontalAlignment="Left"
+                            Margin="10,0,0,0"
+                            IsEnabled="False"
+                            Height="25" Width="150"
+                            Click="AddTaskSetButton_Click"/>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Visible"
+                              Grid.Row="1"
+                              Margin="0,20,0,0"
+                              Height="201">
+                    <StackPanel x:Name="IndividualTaskPanel"
+                                Orientation="Vertical"
+                                Margin="0,0,0,0" Width="Auto">
+                    </StackPanel>
+                </ScrollViewer>
+                <!-- New row: Add Treatment Task Panel -->
+                <StackPanel x:Name="AddTreatmentTaskStackPanel"
+                            Orientation="Horizontal"
+                            Margin="0,20,0,0">
+                    <TextBox x:Name="NewTaskNameTextBox"
+                             Width="120"
+                             Margin="0,0,10,0"
+                             VerticalAlignment="Center"
+                             TextChanged="NewTaskNameTextBox_TextChanged"/>
+                    <TextBox x:Name="DaysOffsetTextBox"
+                             Width="60"
+                             Margin="0,0,10,0"
+                             VerticalAlignment="Center"
+                             TextChanged="DaysOffsetTextBox_TextChanged"/>
+                    <CheckBox x:Name="HighlightCheckBox"
+                              Content="Highlight"
+                              Margin="0,0,10,0"
+                              VerticalAlignment="Center"/>
+                    <CheckBox x:Name="AllowEditCheckBox"
+                              Content="Editable"
+                              Margin="0,0,10,0"
+                              VerticalAlignment="Center"/>
+                    <Button x:Name="AddTaskButton"
+                            Content="Add Task"
+                            IsEnabled="False"
+                            Click="AddTaskButton_Click"
+                            VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button x:Name="SaveExitButton"
+                        Grid.Row="1"
+                        Content="Save and Exit"
+                        Click="SaveAndExitButton_Click"
+                        HorizontalAlignment="Center"
+                        Margin="0,10,0,0"
+                        Width="250"
+                        Height="50"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

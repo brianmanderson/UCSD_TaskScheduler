@@ -1,0 +1,112 @@
+﻿<Window x:Class="QCLCalendarMaker.HolidayEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:QCLCalendarMaker"
+        Title="Holiday Editor" Height="550" Width="500">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <!-- New Holiday Creation Section -->
+            <RowDefinition Height="Auto"/>
+            <!-- Existing Holidays Selection Section -->
+            <RowDefinition Height="Auto"/>
+            <!-- Edit Selected Holiday Section -->
+            <RowDefinition Height="Auto"/>
+            <!-- Save Button Section -->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Add New Holiday Section -->
+        <GroupBox Header="Add New Holiday" Grid.Row="0" Margin="0,0,0,10">
+            <StackPanel Margin="10">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <Label Content="Holiday Name:" Width="100"/>
+                    <TextBox x:Name="txtHolidayName" Width="200"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <Label Content="Holiday Type:" Width="100"/>
+                    <ComboBox x:Name="cmbHolidayType" Width="200" SelectionChanged="cmbHolidayType_SelectionChanged">
+                        <ComboBoxItem Content="Fixed Date"/>
+                        <ComboBoxItem Content="Nth Weekday"/>
+                        <ComboBoxItem Content="Last Weekday"/>
+                    </ComboBox>
+                </StackPanel>
+                <!-- Panels for adding new holidays -->
+                <StackPanel x:Name="panelFixedDate" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,0,5">
+                    <Label Content="Month:" Width="50"/>
+                    <TextBox x:Name="txtFixedMonth" Width="50"/>
+                    <Label Content="Day:" Width="50" Margin="10,0,0,0"/>
+                    <TextBox x:Name="txtFixedDay" Width="50"/>
+                </StackPanel>
+                <StackPanel x:Name="panelNthWeekday" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,0,5">
+                    <Label Content="Month:" Width="50"/>
+                    <TextBox x:Name="txtNthMonth" Width="50"/>
+                    <Label Content="Weekday:" Width="70" Margin="10,0,0,0"/>
+                    <ComboBox x:Name="cmbWeekday" Width="100">
+                        <ComboBoxItem Content="Sunday"/>
+                        <ComboBoxItem Content="Monday"/>
+                        <ComboBoxItem Content="Tuesday"/>
+                        <ComboBoxItem Content="Wednesday"/>
+                        <ComboBoxItem Content="Thursday"/>
+                        <ComboBoxItem Content="Friday"/>
+                        <ComboBoxItem Content="Saturday"/>
+                    </ComboBox>
+                    <Label Content="Occurrence:" Width="70" Margin="10,0,0,0"/>
+                    <TextBox x:Name="txtOccurrence" Width="50"/>
+                </StackPanel>
+                <StackPanel x:Name="panelLastWeekday" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,0,5">
+                    <Label Content="Month:" Width="50"/>
+                    <TextBox x:Name="txtLastMonth" Width="50"/>
+                    <Label Content="Weekday:" Width="70" Margin="10,0,0,0"/>
+                    <ComboBox x:Name="cmbLastWeekday" Width="100">
+                        <ComboBoxItem Content="Sunday"/>
+                        <ComboBoxItem Content="Monday"/>
+                        <ComboBoxItem Content="Tuesday"/>
+                        <ComboBoxItem Content="Wednesday"/>
+                        <ComboBoxItem Content="Thursday"/>
+                        <ComboBoxItem Content="Friday"/>
+                        <ComboBoxItem Content="Saturday"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Add Holiday" Width="100" Height="30" Click="btnAddHoliday_Click" Margin="0,0,10,0"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Existing Holidays Selection Section -->
+        <GroupBox Header="Existing Holidays" Grid.Row="1" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Margin="10">
+                <ComboBox x:Name="cmbExistingHolidays" Width="200" DisplayMemberPath="Name"/>
+                <Button Content="Delete" x:Name="btnDeleteHoliday" Width="75" Margin="10,0,0,0" Click="btnDeleteHoliday_Click"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Edit Selected Holiday Section -->
+        <!-- Edit/View Selected Holiday Section -->
+        <!-- View Selected Holiday Section -->
+        <GroupBox Header="View Selected Holiday" Grid.Row="2" Margin="0,0,0,10">
+            <!-- Bind DataContext to the currently selected holiday -->
+            <StackPanel DataContext="{Binding ElementName=cmbExistingHolidays, Path=SelectedItem}"
+                HorizontalAlignment="Center"
+                Margin="10">
+
+                <!-- Holiday Name -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,5">
+                    <Label Content="Holiday Name:"/>
+                    <TextBlock Text="{Binding Name}" Margin="8,0,0,0"/>
+                </StackPanel>
+
+                <!-- Single descriptive string for the holiday -->
+                <TextBlock Text="{Binding DisplayString}" />
+            </StackPanel>
+        </GroupBox>
+
+
+
+        <!-- Save Button -->
+        <StackPanel Grid.Row="3" HorizontalAlignment="Center">
+            <Button Content="Save and Exit" Width="100" Height="30" Click="btnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
