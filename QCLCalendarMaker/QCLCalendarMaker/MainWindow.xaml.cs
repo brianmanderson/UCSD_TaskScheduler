@@ -340,7 +340,7 @@ namespace QCLCalendarMaker
             }
             Label added_content_label = new Label
             {
-                Content = $"FOR NON-STANDARD CASES, PLEASE SCHEDULE \n“DOS – Tx planning” QCL 2 DAYS BEFORE START OF TREATMENT",
+                Content = $"FOR NON-STANDARD CASES, PLEASE SCHEDULE WITH PHYSICIAN",
                 Width = 400
             };
             QCLStackPanel.Children.Add(added_content_label);
